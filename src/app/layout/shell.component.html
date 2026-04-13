@@ -1,0 +1,69 @@
+<mat-sidenav-container class="shell-container">
+
+  <!-- Sidebar (desktop) -->
+  <mat-sidenav
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="sidenavOpened()"
+    class="sidenav">
+    <div class="sidenav-header">
+      <img src="assets/logo.svg" alt="Joley Homes" class="logo" onerror="this.style.display='none'"/>
+      <span class="brand">Joley Homes</span>
+    </div>
+    <mat-nav-list>
+      @for (item of visibleNavItems; track item.route) {
+        <a mat-list-item
+           [routerLink]="item.route"
+           routerLinkActive="active-link"
+           (click)="isMobile() && toggleSidenav()">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+    <div class="sidenav-footer">
+      <mat-divider></mat-divider>
+      <button mat-button class="logout-btn" (click)="auth.logout()">
+        <mat-icon>logout</mat-icon> Sign out
+      </button>
+    </div>
+  </mat-sidenav>
+
+  <!-- Main content -->
+  <mat-sidenav-content>
+    <!-- Top toolbar -->
+    <mat-toolbar color="primary" class="toolbar">
+      <button mat-icon-button (click)="toggleSidenav()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="toolbar-title">Joley Homes</span>
+      <span class="spacer"></span>
+      <span class="user-name">{{ auth.displayName }}</span>
+      <button mat-icon-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #userMenu>
+        <button mat-menu-item (click)="auth.logout()">
+          <mat-icon>logout</mat-icon> Sign out
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <!-- Page content -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+
+    <!-- Bottom navigation (mobile only) -->
+    @if (isMobile()) {
+      <nav class="bottom-nav">
+        @for (item of visibleNavItems.slice(0, 5); track item.route) {
+          <a [routerLink]="item.route" routerLinkActive="active-bottom-link" class="bottom-nav-item">
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+    }
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
